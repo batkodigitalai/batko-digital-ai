@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukázka: Rentgen skladu | BATKO.DIGITAL.AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a one-page audit a business owner reads in two minutes
+   IDEA an auditor's findings sheet: one verdict, ruled tables of his own item codes
+   PICTURE one thick bar splitting the money on the table into its three sources
+   COLOUR stone ground, black ink, brick for money lost, white panels
+   TYPE Schibsted Grotesk 800 for figures, 400/500 for text
+   LAYOUT laptop: verdict + figures left, bar full width below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#111,#f1ede7);--mute:light-dark(#5d5852,#a8a097);--rule:light-dark(#cfcac2,#3a352f);--brick:light-dark(#c8371e,#ff6a4d);--brick2:light-dark(#e58a72,#b8503b);--brick3:light-dark(#f2c6b8,#6e3a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="background:#0b1f3a;color:#fff;padding:10px max(5vw,16px);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between"><span>Ukázkový výstup služby Rentgen skladu (vymyšlená firma)</span><a href="index.html" style="color:#0b1f3a;background:#f28c28;font-weight:700;padding:8px 14px;border-radius:6px;text-decoration:none">Chci to na svých datech →</a></div>
+
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.tag{display:inline-block;font-size:13px;background:var(--ink);color:var(--bg);padding:3px 10px;border-radius:3px;margin-bottom:16px}
+.lead{font-size:17px;max-width:60ch;margin:16px 0 0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.figs div{padding:12px 12px 4px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
+.figs span{font-size:13px;color:var(--mute)}
+.bar{display:flex;height:clamp(84px,12vw,120px);margin-top:clamp(24px,4vw,40px);border-radius:4px;overflow:hidden;background:var(--panel)}
+.bar div{display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;color:#fff;transition:flex-grow .9s ease}
+.bar div b{font-size:clamp(18px,2.4vw,28px);font-weight:800;white-space:nowrap}
+.bar div span{font-size:13px;white-space:nowrap}
+.key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.key p{margin:0;font-size:14px;border-top:4px solid var(--c);padding-top:6px}
+.key b{white-space:nowrap}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.key{grid-template-columns:minmax(0,1fr)}.bar div b,.bar div span{display:none}.bar{height:56px}}
+</style>
+<header class="band"><div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="tag">Ukázka na vymyšlených datech</span>
+      <h1 id="verdikt">Velkoobchod s díly nechává ležet asi <span class="num" id="h-celkem"></span> ročně</h1>
+      <p class="lead">Rozbor 12 měsíců prodejů a skladu fiktivní firmy Autodíly Morava s.r.o. Žádné dotazníky ani schůzky, jen tři exporty z jejího programu. Každé číslo níže se dá dohledat až na konkrétní kód položky.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="bar" id="bar" role="img" aria-label="Rozdělení peněz na stole podle zdroje"></div>
+  <div class="key" id="key"></div>
+</div></header>
+
+<style>
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.file{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:16px}
+.file h3{margin:0 0 2px;font-size:17px}
+.file p{margin:0 0 10px;font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--ink);padding:6px 8px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:6px 8px 6px 0}
+.r{text-align:right}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.files{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Firma poslala tři tabulky, nic víc</h2>
+  <p class="lead">Export ze skladového programu, jak ho umí Pohoda, Money nebo Shoptet. Žádná jména zákazníků, takže žádné starosti s GDPR.</p>
+  <div class="files" id="files"></div>
+</div></section>
+
+<style>
+.find{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px}
+.big{font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.02em;color:var(--brick);line-height:1}
+.rows div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.rows i{display:block;height:14px;background:var(--brick);border-radius:2px}
+.step{font-size:15px;background:var(--panel);border-left:4px solid var(--ink);padding:10px 14px;margin-top:16px}
+@media(max-width:760px){.find{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+  <h2 id="vypadky-nadpis">Výpadky: zboží, které lidé chtěli, ale nebylo skladem</h2>
+  <div class="find">
+    <div>
+      <p class="lead" id="b-text"></p>
+      <div class="scroll"><table id="b-tab"></table></div>
+    </div>
+    <div>
+      <div class="big num" id="b-big"></div><p class="note">ušlý zisk za 12 měsíců</p>
+      <h3 style="margin:20px 0 6px;font-size:16px">Podle sortimentu</h3>
+      <div class="rows" id="b-kat"></div>
+      <p class="step"><b>Co s tím:</b> u těchto položek posunout okamžik objednávky dřív. Program to může hlídat sám a každé ráno poslat seznam „objednat dnes“.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2 id="mrtve-nadpis">Mrtvé zboží: půl roku se neprodalo nic</h2>
+  <div class="find">
+    <div>
+      <p class="lead" id="a-text"></p>
+      <div class="scroll"><table id="a-tab"></table></div>
+    </div>
+    <div>
+      <div class="big num" id="a-big"></div><p class="note">zamrzlá hotovost v nákupních cenách</p>
+      <h3 style="margin:20px 0 6px;font-size:16px">Podle sortimentu</h3>
+      <div class="rows" id="a-kat"></div>
+      <p class="step"><b>Co s tím:</b> doprodat se slevou, vrátit dodavateli nebo nabídnout v bazaru. I prodej pod nákupní cenou uvolní peníze na zboží, které se točí.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.fig{position:relative;min-height:340px;background:var(--panel);border:1px solid var(--rule);border-radius:4px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Schibsted Grotesk",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 8px;border-radius:3px;display:none;white-space:nowrap}
+</style>
+<section class="band"><div class="wrap">
+  <h2 id="ceny-nadpis">Ceny: tady data skoro nic neřeknou, a to je taky výsledek</h2>
+  <div class="find">
+    <div class="fig" id="c-fig"><svg id="c-svg" aria-label="Změna ceny proti změně prodejů"></svg><div class="tip" id="tip"></div></div>
+    <div>
+      <div class="big num" id="c-big"></div><p class="note">ročně, když zdražíte o 5&nbsp;% jen tam, kde to data dovolují</p>
+      <p id="c-text"></p>
+      <p class="step"><b>Co s tím:</b> nezdražovat naslepo. Vybrat 50 položek, zdražit o 5&nbsp;% na 6 týdnů a změřit. Až pak plošně.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--bg);margin-top:20px}
+.next div{padding:16px 16px 0 0}
+.next b{display:block;font-size:20px;margin-bottom:4px}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .note{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+details{margin-top:28px;font-size:14px}
+summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+@media(max-width:760px){.next{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark"><div class="wrap">
+  <h2>Co by firma dostala dál</h2>
+  <div class="next">
+    <div><b>1. Tento rozbor</b>Jedna stránka a seznamy kódů. Hotovo za týden z dat, která firma už má.</div>
+    <div><b>2. Zavedení</b>Hlídání výpadků a návrh objednávek napojený na její skladový program.</div>
+    <div><b>3. Měsíční běh</b>Každý měsíc přepočet: co objednat, co doprodat, kde testovat cenu. A kolik to přineslo.</div>
+  </div>
+  <details>
+    <summary>Jak se počítalo</summary>
+    <p>Výpadek je den, který položka začala s nulou na skladě. Ušlé kusy = počet takových dní × průměrný denní prodej ve dnech, kdy zboží bylo. Ušlý zisk = ušlé kusy × skutečná marže položky. Počítají se jen položky, které se v posledních 180 dnech prodávaly a byly vyprodané aspoň 7 dní.</p>
+    <p>Mrtvé zboží = něco skladem a žádný prodej za posledních 180 dní, oceněno nákupní cenou. Roční náklad držení je běžný odhad 20 % (vázané peníze, místo, stárnutí; obvykle se uvádí 15–25 %).</p>
+    <p>Ceny: posuzují se jen položky, které měnily cenu a mají aspoň 30 prodaných kusů před změnou i po ní. Prodeje se srovnávají ve dnech, kdy zboží bylo skladem. Výsledek je odhad, sezóna ho může zkreslit.</p>
+  </details>
+  <p class="note" style="margin-top:20px">Ukázka. Firma Autodíly Morava s.r.o. i všechna čísla jsou vymyšlená a vygenerovaná pro názornost. Rozbor připravuje Ing. Jaroslav Batko - LINET | BATKO.DIGITAL.AI · IČO 14600153 · DIČ CZ5912280418 · Plátce DPH · Lískovec 170, 273 51 Velké Přítočno · batko.digital.ai@gmail.com. Rentgen skladu stojí 4 900 Kč bez DPH (5 929 Kč vč. DPH). Ukázka neobsahuje žádné osobní údaje.</p>
+</div></section>
+
+<script>
+{
+const D = {"obdobi":"1. 12. 2025 – 30. 11. 2026","polozek":2000,"obrat":44905627,"zisk":11666694,"hodnota_skladu":5036819,"radku":{"prodeje":42368,"stavy":730000,"ceny":2000},"A":{"pocet":332,"hodnota":1610382,"rocne":322076,"kat":{"Osvětlení":299734.0,"Karoserie":273475.0,"Spojky":242572.0,"Brzdy":176695.0,"Filtry":174875.0,"Chlazení":171854.0,"Podvozek":148902.0,"Elektro":122275.0},"top":[{"kod":"D10110","kategorie":"Osvětlení","ks":11,"hodnota":67925.0,"naposledy":"za rok nic"},{"kod":"D10693","kategorie":"Karoserie","ks":11,"hodnota":46453.0,"naposledy":"za rok nic"},{"kod":"D11682","kategorie":"Brzdy","ks":10,"hodnota":42450.0,"naposledy":"za rok nic"},{"kod":"D11459","kategorie":"Podvozek","ks":9,"hodnota":29538.0,"naposledy":"za rok nic"},{"kod":"D10449","kategorie":"Osvětlení","ks":8,"hodnota":29312.0,"naposledy":"za rok nic"},{"kod":"D11603","kategorie":"Osvětlení","ks":7,"hodnota":26677.0,"naposledy":"za rok nic"},{"kod":"D11261","kategorie":"Karoserie","ks":6,"hodnota":21144.0,"naposledy":"za rok nic"},{"kod":"D11406","kategorie":"Osvětlení","ks":10,"hodnota":20670.0,"naposledy":"12. 1. 2026"}]},"B":{"pocet":1176,"dny":29618,"trzba":3508116,"zisk":927126,"kat":{"Chlazení":162776.0,"Brzdy":138312.0,"Spojky":138268.0,"Podvozek":128341.0,"Osvětlení":98151.0,"Elektro":94445.0,"Filtry":84231.0,"Karoserie":82602.0},"top":[{"kod":"D10541","kategorie":"Brzdy","dny_nula":129,"za_den":0.3,"usly_zisk":51643.91},{"kod":"D11667","kategorie":"Spojky","dny_nula":82,"za_den":0.6,"usly_zisk":20615.15},{"kod":"D10419","kategorie":"Podvozek","dny_nula":143,"za_den":0.18,"usly_zisk":19582.59},{"kod":"D11528","kategorie":"Brzdy","dny_nula":129,"za_den":0.09,"usly_zisk":17785.53},{"kod":"D11086","kategorie":"Chlazení","dny_nula":47,"za_den":0.15,"usly_zisk":17040.92},{"kod":"D10371","kategorie":"Spojky","dny_nula":49,"za_den":0.17,"usly_zisk":16274.84},{"kod":"D10444","kategorie":"Podvozek","dny_nula":126,"za_den":0.07,"usly_zisk":14252.82},{"kod":"D10550","kategorie":"Chlazení","dny_nula":154,"za_den":0.13,"usly_zisk":14157.0}]},"C":{"pocet":7,"testovano":37,"trzba":351655,"prinos":17583,"body":[{"zc":-0.0999,"zk":0.2333,"ok":false},{"zc":-0.0896,"zk":1.5083,"ok":false},{"zc":-0.0589,"zk":-0.3628,"ok":false},{"zc":-0.0845,"zk":0.4456,"ok":false},{"zc":-0.05,"zk":0.0106,"ok":false},{"zc":0.1022,"zk":0.4945,"ok":true},{"zc":0.0533,"zk":0.0556,"ok":true},{"zc":0.1059,"zk":-0.3878,"ok":false},{"zc":0.0461,"zk":0.209,"ok":true},{"zc":-0.0713,"zk":-0.029,"ok":false},{"zc":-0.0911,"zk":-0.0579,"ok":false},{"zc":-0.0541,"zk":0.0094,"ok":false},{"zc":0.071,"zk":0.155,"ok":true},{"zc":-0.0688,"zk":0.7329,"ok":false},{"zc":-0.0603,"zk":-0.0108,"ok":false},{"zc":-0.0476,"zk":0.2013,"ok":false},{"zc":-0.0421,"zk":-0.3748,"ok":false},{"zc":-0.0456,"zk":-0.0401,"ok":false},{"zc":-0.0722,"zk":0.077,"ok":false},{"zc":-0.0508,"zk":0.6486,"ok":false},{"zc":0.1032,"zk":-0.2189,"ok":false},{"zc":-0.0382,"zk":-0.2581,"ok":false},{"zc":0.0718,"zk":0.0358,"ok":true},{"zc":-0.0564,"zk":0.0637,"ok":false},{"zc":-0.0451,"zk":-0.0754,"ok":false},{"zc":0.0726,"zk":-0.1691,"ok":false},{"zc":0.111,"zk":-0.3867,"ok":false},{"zc":0.0986,"zk":-0.1236,"ok":false},{"zc":0.1133,"zk":0.5503,"ok":true},{"zc":-0.0585,"zk":0.0149,"ok":false},{"zc":-0.0573,"zk":-0.15,"ok":false},{"zc":-0.0362,"zk":0.1495,"ok":false},{"zc":-0.0403,"zk":0.1411,"ok":false},{"zc":-0.0643,"zk":0.5745,"ok":false},{"zc":0.0808,"zk":0.2031,"ok":true},{"zc":-0.0839,"zk":-0.0191,"ok":false},{"zc":-0.0747,"zk":1.1136,"ok":false}],"top":[{"kod":"D10462","kategorie":"Spojky","zmena_ceny":0.071,"zmena_ks":0.155,"trzba_rok":106538.0,"prinos":5326.9},{"kod":"D10183","kategorie":"Spojky","zmena_ceny":0.053,"zmena_ks":0.056,"trzba_rok":88565.0,"prinos":4428.25},{"kod":"D11945","kategorie":"Brzdy","zmena_ceny":0.081,"zmena_ks":0.203,"trzba_rok":50186.0,"prinos":2509.3},{"kod":"D10156","kategorie":"Filtry","zmena_ceny":0.102,"zmena_ks":0.495,"trzba_rok":39803.0,"prinos":1990.15},{"kod":"D11431","kategorie":"Filtry","zmena_ceny":0.072,"zmena_ks":0.036,"trzba_rok":30109.0,"prinos":1505.45},{"kod":"D10198","kategorie":"Osvětlení","zmena_ceny":0.046,"zmena_ks":0.209,"trzba_rok":23106.0,"prinos":1155.3},{"kod":"D11719","kategorie":"Podvozek","zmena_ceny":0.113,"zmena_ks":0.55,"trzba_rok":13348.0,"prinos":667.4}]},"celkem":1266785,"mesice":[{"m":"12/25","sklad":5163921,"mrtve":1669831},{"m":"01/26","sklad":4998373,"mrtve":1634771},{"m":"02/26","sklad":5052578,"mrtve":1611913},{"m":"03/26","sklad":4980695,"mrtve":1602672},{"m":"04/26","sklad":4972657,"mrtve":1602264},{"m":"05/26","sklad":5049452,"mrtve":1607577},{"m":"06/26","sklad":4951526,"mrtve":1610382},{"m":"07/26","sklad":5002729,"mrtve":1610382},{"m":"08/26","sklad":5002077,"mrtve":1610382},{"m":"09/26","sklad":5109451,"mrtve":1610382},{"m":"10/26","sklad":5005929,"mrtve":1610382},{"m":"11/26","sklad":5036819,"mrtve":1610382}],"ukazka":{"prodeje":[{"datum":"2026-02-09","kod":"D10000","ks":1,"cena":358.0},{"datum":"2026-02-19","kod":"D10000","ks":1,"cena":358.0},{"datum":"2026-03-16","kod":"D10000","ks":1,"cena":358.0},{"datum":"2026-03-17","kod":"D10000","ks":1,"cena":358.0}],"stavy":[{"datum":"2025-12-01","kod":"D10000","ks_skladem":2},{"datum":"2025-12-02","kod":"D10000","ks_skladem":2},{"datum":"2025-12-03","kod":"D10000","ks_skladem":2},{"datum":"2025-12-04","kod":"D10000","ks_skladem":2}],"ceny":[{"kod":"D10000","kategorie":"Brzdy","nakupni_cena":253.0},{"kod":"D10001","kategorie":"Chlazení","nakupni_cena":1132.0},{"kod":"D10002","kategorie":"Spojky","nakupni_cena":508.0},{"kod":"D10003","kategorie":"Elektro","nakupni_cena":382.0}]}};
+const kc = v => new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:0}).format(v) + ' Kč';
+const mil = v => (v/1e6).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' mil. Kč';
+const n0 = v => new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:0}).format(v);
+const pct = v => (v>0?'+':'') + (v*100).toLocaleString('cs-CZ',{maximumFractionDigits:0}) + ' %';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+$('h-celkem').textContent = mil(D.celkem);
+$('figs').innerHTML = [
+  [mil(D.obrat), 'obrat za rok'],
+  [mil(D.zisk), 'hrubý zisk'],
+  [mil(D.hodnota_skladu), 'zboží na skladě'],
+  [n0(D.polozek), 'položek'],
+].map(([b,s],i)=> `<div><b class="num">${esc(b)}</b><span>${s}</span></div>`).join('');
+
+const parts = [
+  {k:'Výpadky', v:D.B.zisk, c:'var(--brick)', t:`ušlý zisk u ${n0(D.B.pocet)} položek`},
+  {k:'Mrtvé zboží', v:D.A.rocne, c:'var(--brick2)', t:`roční náklad, navíc ${mil(D.A.hodnota)} k uvolnění`},
+  {k:'Ceny', v:D.C.prinos, c:'var(--brick3)', t:`jen ${D.C.pocet} položek, ověřit testem`},
+];
+$('bar').innerHTML = parts.map(p=>`<div style="flex:0 0 0;background:${p.c}" title="${esc(p.k)}: ${kc(p.v)}">${p.v/D.celkem>.18?`<b>${kc(p.v)}</b><span>${esc(p.k)}</span>`:''}</div>`).join('');
+requestAnimationFrame(()=>[...$('bar').children].forEach((el,i)=>{el.style.flex = `${parts[i].v} 0 0`}));
+$('key').innerHTML = parts.map(p=>`<p style="--c:${p.c}"><b>${esc(p.k)}: ${kc(p.v)}</b><br>${esc(p.t)}</p>`).join('');
+
+const prev = (rows, cols) => `<div class="scroll"><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td class="num">${esc(r[c])}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const F = [
+  ['Prodeje', 'každý prodej: datum, kód, kusy, cena', D.radku.prodeje, prev(D.ukazka.prodeje,['datum','kod','ks','cena'])],
+  ['Stavy skladu', 'kolik kusů bylo skladem každý den', D.radku.stavy, prev(D.ukazka.stavy,['datum','kod','ks_skladem'])],
+  ['Nákupní ceny', 'kód, sortiment, nákupní cena', D.radku.ceny, prev(D.ukazka.ceny,['kod','kategorie','nakupni_cena'])],
+];
+$('files').innerHTML = F.map(([h,p,n,t])=>`<div class="file"><h3>${h}</h3><p>${p} · <span class="num">${n0(n)} řádků</span></p>${t}</div>`).join('');
+
+const katRows = (obj) => { const mx = Math.max(...Object.values(obj)); return Object.entries(obj).map(([k,v])=>`<div><span>${esc(k)}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><span class="num r">${kc(v)}</span></div>`).join(''); };
+
+$('b-big').textContent = kc(D.B.zisk);
+$('b-text').textContent = `${n0(D.B.pocet)} položek, které se běžně prodávají, bylo dohromady ${n0(D.B.dny)} dní vyprodaných. Zákazník v tu chvíli koupil jinde. Ušlá tržba ${mil(D.B.trzba)}, z toho zisk ${kc(D.B.zisk)}. Největší díry:`;
+$('b-tab').innerHTML = `<tr><th>Kód</th><th>Sortiment</th><th class="r">Dní na nule</th><th class="r">Prodej/den</th><th class="r">Ušlý zisk</th></tr>` +
+  D.B.top.map(r=>`<tr><td>${esc(r.kod)}</td><td>${esc(r.kategorie)}</td><td class="r num">${n0(r.dny_nula)}</td><td class="r num">${r.za_den.toLocaleString('cs-CZ',{maximumFractionDigits:2})} ks</td><td class="r num">${kc(r.usly_zisk)}</td></tr>`).join('');
+$('b-kat').innerHTML = katRows(D.B.kat);
+
+$('a-big').textContent = mil(D.A.hodnota);
+$('a-text').textContent = `${n0(D.A.pocet)} položek leží na skladě a za posledních 180 dní se neprodal ani kus. To je ${Math.round(D.A.hodnota/D.hodnota_skladu*100)}\u00a0% hodnoty celého skladu. Držet je stojí odhadem ${kc(D.A.rocne)} ročně. Nejdražší z nich:`;
+$('a-tab').innerHTML = `<tr><th>Kód</th><th>Sortiment</th><th class="r">Kusů</th><th class="r">Hodnota</th><th>Naposledy prodáno</th></tr>` +
+  D.A.top.map(r=>`<tr><td>${esc(r.kod)}</td><td>${esc(r.kategorie)}</td><td class="r num">${n0(r.ks)}</td><td class="r num">${kc(r.hodnota)}</td><td class="num">${esc(r.naposledy)}</td></tr>`).join('');
+$('a-kat').innerHTML = katRows(D.A.kat);
+
+$('c-big').textContent = kc(D.C.prinos);
+$('c-text').textContent = `Většina položek se prodává po kusech, takže z jejich historie nejde poznat, jak lidé reagují na cenu. Posoudit se dalo jen ${D.C.testovano} položek, které měnily cenu a měly dost prodejů. U ${D.C.pocet} z nich zdražení prodeje nesnížilo. Poctivý závěr: velké peníze tady nejsou, dokud se cena neotestuje.`;
+
+const svg = $('c-svg'), tip = $('tip'), pts = D.C.body;
+const draw = () => {
+  const W = svg.clientWidth, H = svg.clientHeight, m = {l:48, r:16, t:22, b:40};
+  const xs = [-0.13, 0.13], ys = [-0.8, 0.8];
+  const X = v => m.l + (Math.max(xs[0],Math.min(xs[1],v)) - xs[0]) / (xs[1]-xs[0]) * (W-m.l-m.r);
+  const Y = v => m.t + (1 - (Math.max(ys[0],Math.min(ys[1],v)) - ys[0]) / (ys[1]-ys[0])) * (H-m.t-m.b);
+  const tx = W < 520 ? [-0.1,0,0.1] : [-0.1,-0.05,0,0.05,0.1], ty = [-0.6,-0.3,0,0.3,0.6];
+  let s = '';
+  s += `<rect x="${X(0)}" y="${Y(0.8)}" width="${X(0.13)-X(0)}" height="${Y(-0.05)-Y(0.8)}" fill="var(--brick)" opacity=".08"/>`;
+  s += tx.map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--rule)" ${v===0?'stroke-width="1.5"':''}/><text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${pct(v)}</text>`).join('');
+  s += ty.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)" ${v===0?'stroke-width="1.5"':''}/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${pct(v)}</text>`).join('');
+  s += `<text x="${W-m.r}" y="${H-6}" text-anchor="end">změna ceny →</text><text x="${m.l}" y="14">↑ změna prodejů</text>`;
+  s += `<text x="${W-m.r-6}" y="${Y(0.8)+16}" text-anchor="end" style="fill:var(--brick)">zdražení, prodeje držely</text>`;
+  s += pts.map((p,i)=>`<circle data-i="${i}" cx="${X(p.zc)}" cy="${Y(p.zk)}" r="${W<520?6:7}" fill="${p.ok?'var(--brick)':'var(--mute)'}" fill-opacity="${p.ok?1:.45}" stroke="var(--panel)" stroke-width="1.5"/>`).join('');
+  svg.innerHTML = s;
+};
+const ro = new ResizeObserver(draw); ro.observe(svg);
+svg.addEventListener('pointermove', e => {
+  const c = e.target.closest('circle'); if (!c) { tip.style.display='none'; return; }
+  const p = pts[+c.dataset.i], b = svg.getBoundingClientRect();
+  tip.textContent = `cena ${pct(p.zc)}, prodeje ${pct(p.zk)}`;
+  tip.style.display='block';
+  const x = e.clientX - b.left, y = e.clientY - b.top;
+  tip.style.left = Math.min(x + 12, b.width - tip.offsetWidth - 4) + 'px';
+  tip.style.top = Math.max(y - 34, 4) + 'px';
+});
+svg.addEventListener('pointerleave', () => tip.style.display='none');
+}
+</script>
+</body>
+</html>
