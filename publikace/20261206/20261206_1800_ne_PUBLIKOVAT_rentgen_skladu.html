@@ -51,6 +51,8 @@ const cpBox = (title, text) => { const i = store.push(text) - 1; return `<div cl
 
 const tabs = [['plan','Plán a pravidla'],['prispevky','Příspěvky (10)'],['osloveni','Přímé oslovení'],['videa','Videa ke schválení']];
 let cur = location.hash.slice(1) || 'prispevky';
+let jumpTo = '';
+if (/^p\d\d$/.test(cur)) { jumpTo = cur; cur = 'prispevky'; }
 
 function plan() {
   return `<div class="panel"><h2 style="margin-top:0">Cíl: první placená zakázka co nejdřív</h2>
@@ -115,6 +117,7 @@ function render() {
   document.getElementById('main').innerHTML = views[cur]();
   const n = D.posts.filter(p => done[p.kod]).length;
   document.getElementById('prog').textContent = `Zveřejněno ${n} z ${D.posts.length} příspěvků`;
+  if (jumpTo) { const el = document.getElementById(jumpTo); if (el) { el.scrollIntoView(); el.style.outline = '3px solid #f28c28'; } jumpTo = ''; }
 }
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-t]'); if (t) { cur = t.dataset.t; history.replaceState(null, '', '#' + cur); render(); return; }
@@ -129,7 +132,7 @@ document.addEventListener('change', e => {
   const k = e.target.dataset.k; if (!k) return;
   done[k] = e.target.checked; save(); render();
 });
-window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (views[h]) { cur = h; render(); } });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (views[h]) { cur = h; render(); } else if (/^p\d\d$/.test(h)) { jumpTo = h; cur = 'prispevky'; render(); } });
 render();
 }
 </script></body></html>
