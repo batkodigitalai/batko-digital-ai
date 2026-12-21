@@ -60,3 +60,10 @@ Pravidla (platí od 26. 10. 2026):
 | 2026-12-21 | OL | [20261221/20261221_0550_po_01_OL_osobni_1200x630.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261221/20261221_0550_po_01_OL_osobni_1200x630.png) + [20261221_0550_po_03_OL_nalez_osobni_1200x630.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261221/20261221_0550_po_03_OL_nalez_osobni_1200x630.png) + [PDF LinkedIn](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261221/20261221_0550_po_OL_osobni_LinkedIn.pdf) | LinkedIn, Facebook osobní | trychtýř + nález, anonymizováno |
 | 2026-12-21 | OL | [20261221/20261221_0550_po_02_OL_firemni_1200x630.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261221/20261221_0550_po_02_OL_firemni_1200x630.png) + [20261221_0550_po_04_OL_nalez_firemni_1200x630.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261221/20261221_0550_po_04_OL_nalez_firemni_1200x630.png) + [PDF LinkedIn](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261221/20261221_0550_po_OL_firemni_LinkedIn.pdf) | LinkedIn, Facebook firemní | trychtýř + nález |
 | 2026-12-21 | OL | [20261221/20261221_0550_po_05_OL_osobni_1080x1080.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261221/20261221_0550_po_05_OL_osobni_1080x1080.png) + [20261221_0550_po_06_OL_nalez_osobni_1080x1080.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261221/20261221_0550_po_06_OL_nalez_osobni_1080x1080.png) | Instagram | karusel 1:1 (07, 08 = firemní varianta) |
+
+
+## 21. 12. 2026 – ZAVIX: čekání na letišti, mapa Kde vyděláš
+- Konzole: [20261221/20261221_0640_po_PUBLIKOVAT_zavix_letiste.html](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261221/20261221_0640_po_PUBLIKOVAT_zavix_letiste.html)
+| Datum | Vzor | Soubor | Použito v | Poznámka |
+| --- | --- | --- | --- | --- |
+| 2026-12-21 | ZAVIX | [20261221/20261221_0640_po_ZAVIX_letiste_cekani_10s.mp4](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261221/20261221_0640_po_ZAVIX_letiste_cekani_10s.mp4) | Facebook osobní, Facebook firemní | video 16:9, 10 s |
