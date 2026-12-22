@@ -96,3 +96,15 @@ Pravidla (platí od 26. 10. 2026):
 | 2026-12-22 | ZAVIX | [20261222/20261222_2010_ut_ZAVIX_upoutavka_osobni_LinkedIn.pdf](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_2010_ut_ZAVIX_upoutavka_osobni_LinkedIn.pdf) | LinkedIn | čeká na schválení |
 | 2026-12-22 | ZAVIX | [20261222/20261222_2010_ut_ZAVIX_upoutavka_firemni_LinkedIn.pdf](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_2010_ut_ZAVIX_upoutavka_firemni_LinkedIn.pdf) | LinkedIn | čeká na schválení |
 | 2026-12-22 | ZAVIX | [20261222/20261222_2010_ut_ZAVIX_upoutavka_ZAVIX_LinkedIn.pdf](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_2010_ut_ZAVIX_upoutavka_ZAVIX_LinkedIn.pdf) | LinkedIn | čeká na schválení |
+
+## 22. 12. 2026 - ZAVIX: upoutávky v2 (řidič: peníze a zákazník, cestující: cena a řidič); v1 z 20:10 NEPLATNÁ, neschválena
+- Konzole: [20261222/20261222_2025_ut_PUBLIKOVAT_zavix_upoutavky_v2.html](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_2025_ut_PUBLIKOVAT_zavix_upoutavky_v2.html)
+| Datum | Vzor | Soubor | Použito v | Poznámka |
+| --- | --- | --- | --- | --- |
+| 2026-12-22 | ZAVIX | [20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_01_ridic_penize.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_01_ridic_penize.png) | ZAVIX Facebook, Instagram, LinkedIn, skupina | čeká na schválení |
+| 2026-12-22 | ZAVIX | [20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_02_ridic_zakaznik.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_02_ridic_zakaznik.png) | LinkedIn ZAVIX, skupina | čeká na schválení |
+| 2026-12-22 | ZAVIX | [20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_03_zakaznik_cena.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_03_zakaznik_cena.png) | osobní Facebook, LinkedIn | čeká na schválení |
+| 2026-12-22 | ZAVIX | [20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_04_zakaznik_ridic.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_04_zakaznik_ridic.png) | Batko.digital.ai Facebook, LinkedIn, Instagram | čeká na schválení |
+| 2026-12-22 | ZAVIX | [20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_osobni_LinkedIn.pdf](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_osobni_LinkedIn.pdf) | LinkedIn | čeká na schválení |
+| 2026-12-22 | ZAVIX | [20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_firemni_LinkedIn.pdf](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_firemni_LinkedIn.pdf) | LinkedIn | čeká na schválení |
+| 2026-12-22 | ZAVIX | [20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_ZAVIX_LinkedIn.pdf](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_2025_ut_ZAVIX_upoutavka_v2_ZAVIX_LinkedIn.pdf) | LinkedIn | čeká na schválení |
