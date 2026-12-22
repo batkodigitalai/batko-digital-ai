@@ -67,3 +67,18 @@ Pravidla (platí od 26. 10. 2026):
 | Datum | Vzor | Soubor | Použito v | Poznámka |
 | --- | --- | --- | --- | --- |
 | 2026-12-21 | ZAVIX | [20261221/20261221_0640_po_ZAVIX_letiste_cekani_10s.mp4](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261221/20261221_0640_po_ZAVIX_letiste_cekani_10s.mp4) | Facebook osobní, Facebook firemní | video 16:9, 10 s |
+
+## 22. 12. 2026 - ZAVIX: týden 1 (číslo týdne pondělí 7:00, stálí zákazníci, čekání na letišti)
+- Konzole: [20261222/20261222_1150_út_PUBLIKOVAT_zavix_tyden1.html](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_1150_út_PUBLIKOVAT_zavix_tyden1.html)
+| Datum | Vzor | Soubor | Použito v | Poznámka |
+| --- | --- | --- | --- | --- |
+| 2026-12-22 | ZAVIX | [20261222/20261222_1150_út_01_ZAVIX_pondeli7_4x5.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_1150_út_01_ZAVIX_pondeli7_4x5.png) | Facebook, Instagram, LinkedIn | čeká na schválení |
+| 2026-12-22 | ZAVIX | [20261222/20261222_1150_út_02_ZAVIX_pondeli7_9x16.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_1150_út_02_ZAVIX_pondeli7_9x16.png) | TikTok | čeká na schválení |
+| 2026-12-22 | ZAVIX | [20261222/20261222_1150_út_03_ZAVIX_pondeli7_pin.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_1150_út_03_ZAVIX_pondeli7_pin.png) | Pinterest | čeká na schválení |
+| 2026-12-22 | ZAVIX | [20261222/20261222_1150_út_04_ZAVIX_stali_zakaznici_4x5.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_1150_út_04_ZAVIX_stali_zakaznici_4x5.png) | Facebook, Instagram, LinkedIn | čeká na schválení |
+| 2026-12-22 | ZAVIX | [20261222/20261222_1150_út_05_ZAVIX_stali_zakaznici_9x16.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_1150_út_05_ZAVIX_stali_zakaznici_9x16.png) | TikTok | čeká na schválení |
+| 2026-12-22 | ZAVIX | [20261222/20261222_1150_út_06_ZAVIX_stali_zakaznici_pin.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_1150_út_06_ZAVIX_stali_zakaznici_pin.png) | Pinterest | čeká na schválení |
+| 2026-12-22 | ZAVIX | [20261222/20261222_1150_út_07_ZAVIX_cekani_letiste_4x5.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_1150_út_07_ZAVIX_cekani_letiste_4x5.png) | Facebook, Instagram, LinkedIn | příspěvek 3 čeká na nasazení mapy do ostré |
+| 2026-12-22 | ZAVIX | [20261222/20261222_1150_út_08_ZAVIX_cekani_letiste_9x16.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_1150_út_08_ZAVIX_cekani_letiste_9x16.png) | TikTok | příspěvek 3 čeká na nasazení mapy do ostré |
+| 2026-12-22 | ZAVIX | [20261222/20261222_1150_út_09_ZAVIX_cekani_letiste_pin.png](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_1150_út_09_ZAVIX_cekani_letiste_pin.png) | Pinterest | příspěvek 3 čeká na nasazení mapy do ostré |
+| 2026-12-22 | ZAVIX | [20261222/20261222_1150_út_ZAVIX_stali_zakaznici_LinkedIn.pdf](https://batkodigitalai.github.io/batko-digital-ai/publikace/20261222/20261222_1150_út_ZAVIX_stali_zakaznici_LinkedIn.pdf) | LinkedIn | PDF k příspěvku 2 |
